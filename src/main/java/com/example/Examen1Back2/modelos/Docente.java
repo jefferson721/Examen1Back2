@@ -1,18 +1,18 @@
 package com.example.Examen1Back2.modelos;
+
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-
 import java.util.List;
 
-@Entit
+@Entity
+@Table(name = "docentes") // opcional, pero recomendable
 public class Docente {
 
-
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-
-    private  String especialidad;
+    private String especialidad;
 
     @OneToMany(mappedBy = "docente")
     @JsonManagedReference(value = "docente-curso")
@@ -23,8 +23,18 @@ public class Docente {
     @JsonManagedReference(value = "docente-usuario")
     private Usuario usuario;
 
+    // Constructor vacío (requerido por JPA)
+    public Docente() {
+    }
 
+    // Constructor con parámetros
+    public Docente(Integer id, String especialidad, Usuario usuario) {
+        this.id = id;
+        this.especialidad = especialidad;
+        this.usuario = usuario;
+    }
 
+    // Getters y Setters
     public Integer getId() {
         return id;
     }
@@ -39,5 +49,21 @@ public class Docente {
 
     public void setEspecialidad(String especialidad) {
         this.especialidad = especialidad;
+    }
+
+    public List<Curso> getCursos() {
+        return cursos;
+    }
+
+    public void setCursos(List<Curso> cursos) {
+        this.cursos = cursos;
+    }
+
+    public Usuario getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
     }
 }
